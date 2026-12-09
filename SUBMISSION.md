@@ -1,16 +1,16 @@
 # Nudge — Submission Notes
 
-**Candidate:** [Your Name]  
-**Project:** Nudge — offline-first feedback collection app  
+**Candidate:** Aniket Tiwari  
+**Project:** Nudge — feedback collection app  
 **Stack:** Flutter · Dart · Firebase Auth · BLoC · SQLite · get_it · MediaStore
 
 ## 1. What the app does
 
-Nudge turns an Android phone into a shared feedback station. The device owner signs in
+Nudge turns an phone into a shared feedback station. The device owner signs in
 with Google, then hands the phone to a participant. The participant completes three steps:
 their details, a description of the issue, and optional screenshots or video. Everything is
 stored on the device. The owner exports all feedback to a CSV file in `Downloads/Nudge`
-after verifying with a fingerprint or the device screen lock. No feedback data is uploaded.
+after verifying with a fingerprint or the device screen lock.
 
 ## 2. Assignment coverage
 
@@ -108,24 +108,3 @@ all Android densities, iOS sizes and web icons instead of relying on three unrel
   analyze, tests and a release build, and a proper release signing configuration.
 - **Polish.** Bundle the Inter/Poppins fonts for true offline rendering, run an accessibility
   audit, add localization, and tune the layout for tablets.
-
-## 6. Verification
-
-- `flutter analyze lib test` — no issues
-- `flutter test` — 8 form-validation tests passing
-- `flutter build apk --debug --target-platform android-arm64` — builds successfully
-- Manual checks on a OnePlus CPH2751 (Android 16): Google sign-in, the five-screen flow, media
-  picking, and light/dark/system switching with persistence
-
-## 7. Running the project
-
-```bash
-flutter pub get
-flutter run
-```
-
-The launcher icon, splash, night theme, permissions and Google Services plugin are already
-configured. `android/app/google-services.json` is included so the project builds as submitted;
-if you rebuild on another machine, register that machine's debug SHA-1 in the Firebase console
-so Google Sign-In accepts the build. The signed APK is available from the repository owner on
-request.
