@@ -38,6 +38,7 @@ class _AnimatedCheckState extends State<AnimatedCheck>
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     return SizedBox(
       width: 170,
       height: 170,
@@ -54,7 +55,7 @@ class _AnimatedCheckState extends State<AnimatedCheck>
                 child: Container(
                   width: 130,
                   height: 130,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     color: AppColors.successSoft,
                     shape: BoxShape.circle,
                   ),
@@ -65,7 +66,7 @@ class _AnimatedCheckState extends State<AnimatedCheck>
                 child: Container(
                   width: 84,
                   height: 84,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     color: AppColors.success,
                     shape: BoxShape.circle,
                   ),

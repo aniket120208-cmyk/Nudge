@@ -8,12 +8,12 @@ sealed class ExportEvent extends Equatable {
 }
 
 final class ExportRequested extends ExportEvent {
-  const ExportRequested({required this.biometricOnly});
+  const ExportRequested({required this.method});
 
-  final bool biometricOnly;
+  final AuthenticationMethod method;
 
   @override
-  List<Object?> get props => [biometricOnly];
+  List<Object?> get props => [method];
 }
 
 final class ExportReset extends ExportEvent {

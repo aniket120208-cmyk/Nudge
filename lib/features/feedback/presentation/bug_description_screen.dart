@@ -41,6 +41,7 @@ class _BugDescriptionScreenState extends State<BugDescriptionScreen> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     final bloc = context.read<FeedbackFormBloc>();
 
     return StepBackScope(
@@ -91,9 +92,9 @@ class _BugDescriptionScreenState extends State<BugDescriptionScreen> {
                             ),
                           ),
                           const SizedBox(height: 12),
-                          FadeSlideIn(
-                            delay: const Duration(milliseconds: 320),
-                            child: const _CategoryChips(),
+                          const FadeSlideIn(
+                            delay: Duration(milliseconds: 320),
+                            child: _CategoryChips(),
                           ),
                         ],
                       ),
@@ -108,7 +109,7 @@ class _BugDescriptionScreenState extends State<BugDescriptionScreen> {
                           child: PrimaryButton(
                             label: 'Back',
                             outlined: true,
-                            leading: const Icon(
+                            leading: Icon(
                               Icons.arrow_back,
                               size: 20,
                               color: AppColors.textPrimary,
@@ -278,9 +279,13 @@ class _CategoryChip extends StatelessWidget {
               duration: const Duration(milliseconds: 220),
               curve: Curves.easeOut,
               child: selected
-                  ? const Padding(
-                      padding: EdgeInsets.only(right: 6),
-                      child: Icon(Icons.check, size: 14, color: AppColors.primary),
+                  ? Padding(
+                      padding: const EdgeInsets.only(right: 6),
+                      child: Icon(
+                        Icons.check,
+                        size: 14,
+                        color: AppColors.primary,
+                      ),
                     )
                   : const SizedBox.shrink(),
             ),

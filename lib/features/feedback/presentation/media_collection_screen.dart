@@ -20,6 +20,7 @@ class MediaCollectionScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     return StepBackScope(
       child: MultiBlocListener(
         listeners: [
@@ -88,7 +89,7 @@ class MediaCollectionScreen extends StatelessWidget {
                               child: PrimaryButton(
                                 label: 'Back',
                                 outlined: true,
-                                leading: const Icon(
+                                leading: Icon(
                                   Icons.arrow_back,
                                   size: 20,
                                   color: AppColors.textPrimary,
@@ -151,11 +152,11 @@ class _UploadCard extends StatelessWidget {
                 Container(
                   width: 48,
                   height: 48,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     color: AppColors.primarySoft,
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.cloud_upload_outlined,
                     color: AppColors.primary,
                     size: 24,
@@ -214,10 +215,12 @@ class _UploadCard extends StatelessWidget {
                   duration: const Duration(milliseconds: 250),
                   curve: Curves.easeOut,
                   child: state.isPicking
-                      ? const Padding(
-                          padding: EdgeInsets.only(top: 14),
+                      ? Padding(
+                          padding: const EdgeInsets.only(top: 14),
                           child: ClipRRect(
-                            borderRadius: BorderRadius.all(Radius.circular(4)),
+                            borderRadius: const BorderRadius.all(
+                              Radius.circular(4),
+                            ),
                             child: LinearProgressIndicator(
                               minHeight: 4,
                               color: AppColors.primary,

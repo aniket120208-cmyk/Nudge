@@ -15,6 +15,7 @@ class LoginScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final brightness = Theme.of(context).brightness;
     return BlocListener<AuthBloc, AuthState>(
       listenWhen: (previous, current) => current is AuthFailure,
       listener: (context, state) {
@@ -30,25 +31,42 @@ class LoginScreen extends StatelessWidget {
             child: Column(
               children: [
                 const FadeSlideIn(child: BrandMark()),
-                const SizedBox(height: 12),
+                const SizedBox(height: 22),
                 FadeSlideIn(
-                  delay: const Duration(milliseconds: 120),
+                  delay: const Duration(milliseconds: 90),
+                  offset: const Offset(0, 18),
                   child: Text(
-                    'Collect feedback, effortlessly',
-                    style: AppTheme.body(size: 14, color: AppColors.textPrimary),
+                    'Collect feedback,\neffortlessly',
+                    textAlign: TextAlign.center,
+                    style: AppTheme.heading(size: 30),
                   ),
                 ),
-                const Expanded(
+                const SizedBox(height: 10),
+                FadeSlideIn(
+                  delay: const Duration(milliseconds: 170),
+                  offset: const Offset(0, 16),
+                  child: Text(
+                    'A calm home for feedback that matters.',
+                    textAlign: TextAlign.center,
+                    style: AppTheme.body(
+                      size: 14,
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                ),
+                Expanded(
                   child: Center(
                     child: FadeSlideIn(
-                      delay: Duration(milliseconds: 250),
-                      offset: Offset(0, 32),
-                      child: _IllustrationCard(),
+                      delay: const Duration(milliseconds: 260),
+                      offset: const Offset(0, 36),
+                      beginScale: 0.94,
+                      child: _IllustrationCard(key: ValueKey(brightness)),
                     ),
                   ),
                 ),
                 FadeSlideIn(
-                  delay: const Duration(milliseconds: 450),
+                  delay: const Duration(milliseconds: 420),
+                  offset: const Offset(0, 20),
                   child: BlocBuilder<AuthBloc, AuthState>(
                     builder: (context, state) {
                       return PrimaryButton(
@@ -65,11 +83,12 @@ class LoginScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 14),
                 FadeSlideIn(
-                  delay: const Duration(milliseconds: 550),
+                  delay: const Duration(milliseconds: 520),
+                  offset: const Offset(0, 14),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.lock_outline,
                         size: 14,
                         color: AppColors.textSecondary,
@@ -92,34 +111,45 @@ class LoginScreen extends StatelessWidget {
 }
 
 class _IllustrationCard extends StatelessWidget {
-  const _IllustrationCard();
+  const _IllustrationCard({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(30),
         border: Border.all(color: AppColors.border),
         boxShadow: [
           BoxShadow(
-            color: AppColors.primary.withAlpha(14),
-            blurRadius: 24,
-            offset: const Offset(0, 10),
+            color: AppColors.primary.withAlpha(20),
+            blurRadius: 36,
+            offset: const Offset(0, 18),
+          ),
+          BoxShadow(
+            color: Colors.black.withAlpha(6),
+            blurRadius: 10,
+            offset: const Offset(0, 2),
           ),
         ],
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(16),
-        child: const ColoredBox(
-          color: AppColors.illustrationBackground,
-          child: SizedBox(
-            height: 240,
-            width: double.infinity,
-            child: FeedbackIllustration(),
+        borderRadius: BorderRadius.circular(22),
+        child: Container(
+          height: 264,
+          width: double.infinity,
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: AppColors.isDark
+                  ? const [Color(0xFF201D33), Color(0xFF171523)]
+                  : const [Color(0xFFF4F2FE), Color(0xFFFBFAFF)],
+            ),
           ),
+          child: const FeedbackIllustration(),
         ),
       ),
     );

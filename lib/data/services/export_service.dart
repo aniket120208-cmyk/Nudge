@@ -32,7 +32,7 @@ class ExportService {
       throw const AppException('There is no feedback to export yet');
     }
     final rows = <List<String>>[_header, ...entries.map(_toRow)];
-    final csv = ListToCsvConverter().convert(rows);
+    final csv = const ListToCsvConverter().convert(rows);
     final location = await _mediaService.saveCsvToDownloads('\uFEFF$csv');
     return ExportResult(count: entries.length, location: location);
   }

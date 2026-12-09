@@ -13,6 +13,7 @@ class ThankYouScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     return BlocProvider(
       create: (_) => RedirectCubit()..start(),
       child: BlocListener<RedirectCubit, int>(

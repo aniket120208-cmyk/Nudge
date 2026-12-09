@@ -6,18 +6,22 @@ class DashedBorder extends StatelessWidget {
   const DashedBorder({
     super.key,
     required this.child,
-    this.color = AppColors.dashed,
+    this.color,
     this.radius = 20,
   });
 
   final Widget child;
-  final Color color;
+  final Color? color;
   final double radius;
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     return CustomPaint(
-      painter: _DashedPainter(color: color, radius: radius),
+      painter: _DashedPainter(
+        color: color ?? AppColors.dashed,
+        radius: radius,
+      ),
       child: child,
     );
   }

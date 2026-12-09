@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Nudge — Submission Notes</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #1b1a2a;
+    font-size: 10pt;
+    line-height: 1.5;
+  }
+  .cover {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid #1f0e90;
+    margin-bottom: 16px;
+  }
+  .logo {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #3d2dcd, #1f0e90);
+    position: relative;
+    flex: 0 0 auto;
+  }
+  .logo .bubble {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    width: 26px;
+    height: 22px;
+    background: #ffffff;
+    border-radius: 7px 7px 7px 2px;
+  }
+  .logo .check {
+    position: absolute;
+    left: 16px;
+    top: 15px;
+    width: 13px;
+    height: 7px;
+    border-left: 3px solid #1f0e90;
+    border-bottom: 3px solid #1f0e90;
+    transform: rotate(-45deg);
+  }
+  h1 {
+    margin: 0;
+    font-size: 20pt;
+    line-height: 1.15;
+    letter-spacing: -0.3px;
+    color: #14122b;
+  }
+  .subtitle { margin: 2px 0 0; color: #5c5970; font-size: 9.5pt; }
+  .meta {
+    display: flex;
+    gap: 22px;
+    font-size: 8.5pt;
+    color: #5c5970;
+    margin-top: 8px;
+  }
+  .meta b { color: #1b1a2a; font-weight: 600; }
+  .lede {
+    background: #f4f2fd;
+    border-left: 4px solid #1f0e90;
+    padding: 11px 14px;
+    border-radius: 0 8px 8px 0;
+    margin: 0 0 16px;
+    font-size: 9.8pt;
+  }
+  h2 {
+    font-size: 12pt;
+    margin: 18px 0 8px;
+    color: #1f0e90;
+    letter-spacing: 0.1px;
+    page-break-after: avoid;
+  }
+  h2 .num {
+    display: inline-block;
+    width: 20px;
+    color: #8c7bff;
+    font-weight: 700;
+  }
+  h3 { font-size: 10pt; margin: 10px 0 3px; color: #14122b; page-break-after: avoid; }
+  p { margin: 0 0 7px; }
+  ul { margin: 2px 0 8px; padding-left: 17px; }
+  li { margin-bottom: 4px; }
+  table { width: 100%; border-collapse: collapse; margin: 4px 0 8px; font-size: 8.9pt; }
+  th {
+    text-align: left;
+    background: #1f0e90;
+    color: #fff;
+    font-weight: 600;
+    padding: 5px 7px;
+  }
+  td { padding: 4px 7px; border-bottom: 1px solid #e4e2f0; vertical-align: top; }
+  tr:nth-child(even) td { background: #faf9fe; }
+  td:first-child { width: 30%; font-weight: 600; color: #14122b; }
+  .cols { display: flex; gap: 16px; }
+  .cols > div { flex: 1; }
+  .card {
+    border: 1px solid #e4e2f0;
+    border-radius: 8px;
+    padding: 9px 11px;
+    background: #fdfcff;
+    page-break-inside: avoid;
+  }
+  .card h3 { margin-top: 0; }
+  .checks { margin: 0; padding: 0; list-style: none; }
+  .checks li { position: relative; padding-left: 16px; margin-bottom: 3px; }
+  .checks li::before {
+    content: "";
+    position: absolute;
+    left: 1px;
+    top: 5px;
+    width: 8px;
+    height: 4px;
+    border-left: 2px solid #1fa970;
+    border-bottom: 2px solid #1fa970;
+    transform: rotate(-45deg);
+  }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.8pt;
+    background: #f1effa;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+  pre {
+    background: #14122b;
+    color: #f3f2fa;
+    padding: 9px 12px;
+    border-radius: 7px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.8pt;
+    line-height: 1.45;
+    margin: 5px 0 8px;
+  }
+  .note { font-size: 8.6pt; color: #5c5970; }
+  .footer {
+    margin-top: 14px;
+    padding-top: 8px;
+    border-top: 1px solid #e4e2f0;
+    font-size: 8pt;
+    color: #7a7790;
+    display: flex;
+    justify-content: space-between;
+  }
+  .avoid-break { page-break-inside: avoid; }
+  .keep { break-inside: avoid; page-break-inside: avoid; }
+  .page-break { break-before: page; page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="logo"><div class="bubble"></div><div class="check"></div></div>
+  <div>
+    <h1>Nudge — Submission Notes</h1>
+    <p class="subtitle">Offline-first feedback collection, built with Flutter</p>
+    <div class="meta">
+      <span><b>Candidate</b> &nbsp;[Your Name]</span>
+      <span><b>Stack</b> &nbsp;Flutter · Firebase Auth · BLoC · SQLite · get_it</span>
+      <span><b>Target</b> &nbsp;Android</span>
+    </div>
+  </div>
+</div>
+
+<p class="lede">
+  Nudge turns an Android phone into a shared feedback station. The device owner signs in with
+  Google, hands the phone to a participant, and receives a three-step report — details, issue
+  description, and optional screenshots or video. Reports stay on the device in SQLite; the
+  owner exports everything to CSV in <b>Downloads/Nudge</b> after a fingerprint or screen-lock
+  check. No feedback data is uploaded.
+</p>
+
+<h2><span class="num">1</span>Assignment coverage</h2>
+<table>
+  <tr><th>Requirement</th><th>Implementation</th></tr>
+  <tr><td>Google Sign-In</td><td>Firebase Authentication with <code>google_sign_in</code>; the session persists across restarts</td></tr>
+  <tr><td>Five screens</td><td>Login → User Details → Bug Description → Media Collection → Thank You</td></tr>
+  <tr><td>Thank You redirect</td><td>Three-second animated countdown, clears the form and returns to User Details</td></tr>
+  <tr><td>BLoC architecture</td><td><code>AuthBloc</code>, <code>FeedbackFormBloc</code>, <code>ExportBloc</code>, <code>RedirectCubit</code>; widgets dispatch events and render state</td></tr>
+  <tr><td>Local database</td><td>SQLite via <code>DatabaseService</code>: <code>feedback</code> and <code>feedback_media</code>, foreign-key cascade, transactional insert</td></tr>
+  <tr><td>Dependency injection</td><td><code>get_it</code> registers database, auth, media, device, biometric and export services</td></tr>
+  <tr><td>Media handling</td><td>Camera, gallery and video; 25 MB per file, up to six files per report</td></tr>
+  <tr><td>Scoped storage</td><td>Media and CSV saved to public <code>Downloads/Nudge</code> through MediaStore</td></tr>
+  <tr><td>Export protection</td><td><code>local_auth</code> gate before every export, with device-credential fallback</td></tr>
+  <tr><td>CSV columns</td><td>Device Owner · User Details · Bug/Issue · User Device · Description and Media Links</td></tr>
+  <tr><td>Visual polish</td><td>Unified brand mark, animated splash, light/dark/system themes, staggered transitions</td></tr>
+</table>
+
+<h2><span class="num">2</span>Design choices</h2>
+
+<h3>Offline-first by default</h3>
+<p>Feedback is the sensitive part of this product, so it never leaves the device. SQLite is the
+source of truth and Firebase only authenticates the owner. The app stays useful without
+connectivity, and there is no backend to operate for a single-device workflow.</p>
+
+<h3>One form, one state owner</h3>
+<p>The three input screens share a single <code>FeedbackFormBloc</code>. Input is validated per
+step and preserved when the participant navigates back. A reset token clears the text
+controllers after submission without recreating the form, keeping navigation and data in sync.</p>
+
+<h3>Thin widgets, explicit services</h3>
+<p>Screens only dispatch events and render state. Platform work lives in services resolved through
+<code>get_it</code> — Google/Firebase auth, SQLite, MediaStore, device information, biometrics and
+CSV generation. Blocs stay independent of plugin APIs and easy to test or replace.</p>
+
+<h3>Storage that survives the app</h3>
+<p>Media is copied into the public Downloads folder through MediaStore, and each database row
+stores the resulting public path. The CSV embeds those paths in the last column, so an exported
+report still makes sense after the app is closed or reinstalled.</p>
+
+<div class="cols keep">
+  <div class="card">
+    <h3>Security at the moment of risk</h3>
+    <p>The form is intentionally frictionless for participants. The owner-only action — exporting
+    all feedback — is the one gated by biometrics. The prompt accepts a fingerprint or the device
+    credential and surfaces cancellation and failure as recoverable states.</p>
+  </div>
+  <div class="card">
+    <h3>A small, consistent design system</h3>
+    <p>Colours, type and spacing are centralized. <code>AppColors</code> is brightness-driven,
+    <code>ThemeController</code> persists light/dark/system in SharedPreferences, and platform
+    brightness changes are observed live. The same glyph is used for the launcher icon, header
+    and splash.</p>
+  </div>
+</div>
+
+<h2><span class="num">3</span>Challenges faced</h2>
+
+<h3>Scoped storage across Android versions</h3>
+<p>Saving to Downloads behaves differently on Android 10, 11–12 and 13+. The media service chooses
+between a legacy permission request and MediaStore, converts picked files into public links, and
+filters oversized files before they reach the form. Video files are detected by extension so they
+receive the correct tile.</p>
+
+<h3>Biometric prompts need the right host activity</h3>
+<p><code>local_auth</code> requires a <code>FlutterFragmentActivity</code> and an AppCompat theme,
+not the default Flutter activity. Export was built around explicit authentication states
+(<i>authenticating</i>, <i>exporting</i>, success, failure), so a cancelled prompt is a normal,
+recoverable outcome rather than a stuck screen.</p>
+
+<h3>Sign-in configuration is easy to get subtly wrong</h3>
+<p>Google Sign-In depends on the package name, a registered SHA-1 fingerprint and
+<code>google-services.json</code>. The main manifest also needs <code>INTERNET</code> for release
+builds, because Flutter only adds it to debug/profile manifests by default. Both issues were
+identified and fixed during the final audit.</p>
+
+<h3>Navigation and form state</h3>
+<p>Pushing three routes while keeping one form alive can leave stale data or stale routes after
+submission. The Thank You screen clears the form and pops back to the first route;
+<code>StepBackScope</code> maps the system back gesture to the previous form step, so the stack
+and the visible step never disagree.</p>
+
+<h3>Theme changes during a live app</h3>
+<p>Colours come from a global palette while Flutter rebuilds themes asynchronously. The palette is
+updated before listeners are notified, transitions are instant, and platform brightness changes
+are observed. Light, dark and system modes were verified on device, including persistence across
+restarts.</p>
+
+<h2><span class="num">4</span>What I would improve with more time</h2>
+<ul>
+  <li><b>Enforce owner-only access.</b> The workflow assumes one owner, but the app does not yet
+  restrict <i>which</i> Google account may sign in. A first-account lock or allowlist would make
+  the claim enforceable.</li>
+  <li><b>In-app history.</b> A list of past reports with search, date filters and delete actions
+  would reduce dependence on the exported CSV.</li>
+  <li><b>Better media workflow.</b> Thumbnails, inline video playback, compression before saving,
+  and cleanup of orphaned files when a database insert fails.</li>
+  <li><b>Export options.</b> Share the CSV through the system share sheet, export a date range, and
+  move large exports to a background isolate.</li>
+  <li><b>Hardening.</b> Encrypt the database, require biometrics when opening the app, and define
+  an explicit data-retention policy.</li>
+  <li><b>Quality gates.</b> Widget and integration tests for the full flow, CI running analyze,
+  tests and a release build, and a proper release signing configuration.</li>
+  <li><b>Polish.</b> Bundle Inter/Poppins for true offline rendering, run an accessibility audit,
+  add localization, and tune the layout for tablets.</li>
+</ul>
+
+<h2><span class="num">5</span>Repository and deliverables</h2>
+<table>
+  <tr><th>Item</th><th>Where</th></tr>
+  <tr><td>Application source</td><td><code>lib/</code> — core, data and feature modules</td></tr>
+  <tr><td>Platform projects</td><td><code>android/</code>, <code>ios/</code>, <code>web/</code> — icons, splash, themes, permissions and Firebase config</td></tr>
+  <tr><td>Tests</td><td><code>test/feedback_form_state_test.dart</code></td></tr>
+  <tr><td>Documentation</td><td><code>README.md</code>, <code>SUBMISSION.md</code> and this PDF</td></tr>
+  <tr><td>Build output</td><td><code>build/app/outputs/flutter-apk/app-debug.apk</code> after running the build command</td></tr>
+</table>
+
+<h2><span class="num">6</span>Verification</h2>
+<div class="cols">
+  <div class="card avoid-break">
+    <h3>Automated</h3>
+    <ul class="checks">
+      <li><code>flutter analyze lib test</code> — no issues</li>
+      <li><code>flutter test</code> — 8 tests passing</li>
+      <li><code>flutter build apk --debug</code> — builds successfully</li>
+      <li>Merged manifest confirmed internet, biometric and storage permissions</li>
+    </ul>
+  </div>
+  <div class="card avoid-break">
+    <h3>Manual, on device</h3>
+    <ul class="checks">
+      <li>Google sign-in and session restore</li>
+      <li>Five-screen flow, back navigation and form reset</li>
+      <li>Media picking and attachment grid</li>
+      <li>Light/dark/system themes and persistence</li>
+    </ul>
+  </div>
+</div>
+
+<h2><span class="num">7</span>Running the project</h2>
+<pre>flutter pub get
+flutter run</pre>
+<p class="note">The launcher icon, splash, night theme, permissions and Google Services plugin are
+already configured. <code>android/app/google-services.json</code> is included so the project builds
+as submitted; when rebuilding on another machine, register that machine's debug SHA-1 in the
+Firebase console so Google Sign-In accepts the build.</p>
+
+<div class="footer">
+  <span>Nudge — Submission Notes</span>
+  <span>[Your Name] · [Email] · [GitHub repository URL]</span>
+</div>
+
+</body>
+</html>

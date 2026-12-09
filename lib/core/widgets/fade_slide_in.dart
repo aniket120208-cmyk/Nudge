@@ -7,14 +7,18 @@ class FadeSlideIn extends StatefulWidget {
     super.key,
     required this.child,
     this.delay = Duration.zero,
-    this.duration = const Duration(milliseconds: 550),
+    this.duration = const Duration(milliseconds: 600),
     this.offset = const Offset(0, 24),
+    this.beginScale = 1,
+    this.curve = Curves.easeOutCubic,
   });
 
   final Widget child;
   final Duration delay;
   final Duration duration;
   final Offset offset;
+  final double beginScale;
+  final Curve curve;
 
   @override
   State<FadeSlideIn> createState() => _FadeSlideInState();
@@ -25,7 +29,7 @@ class _FadeSlideInState extends State<FadeSlideIn>
   late final AnimationController _controller =
       AnimationController(vsync: this, duration: widget.duration);
   late final Animation<double> _curve =
-      CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic);
+      CurvedAnimation(parent: _controller, curve: widget.curve);
   Timer? _timer;
 
   @override
@@ -54,6 +58,7 @@ class _FadeSlideInState extends State<FadeSlideIn>
       child: widget.child,
       builder: (context, child) {
         final value = _curve.value;
+        final scale = widget.beginScale + (1 - widget.beginScale) * value;
         return Opacity(
           opacity: value,
           child: Transform.translate(
@@ -61,7 +66,7 @@ class _FadeSlideInState extends State<FadeSlideIn>
               widget.offset.dx * (1 - value),
               widget.offset.dy * (1 - value),
             ),
-            child: child,
+            child: Transform.scale(scale: scale, child: child),
           ),
         );
       },

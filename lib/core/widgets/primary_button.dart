@@ -36,6 +36,7 @@ class _PrimaryButtonState extends State<PrimaryButton> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     final foreground = widget.outlined ? AppColors.textPrimary : Colors.white;
     final background = widget.outlined
         ? AppColors.surface

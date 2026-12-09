@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/primary_button.dart';
+import '../../../data/services/biometric_service.dart';
 import '../bloc/export_bloc.dart';
 
 Future<void> showExportSheet(BuildContext context) {
@@ -21,10 +22,11 @@ class ExportSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
       ),
       padding: EdgeInsets.fromLTRB(
         24,
@@ -53,7 +55,7 @@ class ExportSheet extends StatelessWidget {
                   color: AppColors.primarySoft,
                   borderRadius: BorderRadius.circular(14),
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.file_download_outlined,
                   color: AppColors.primary,
                 ),
@@ -64,7 +66,7 @@ class ExportSheet extends StatelessWidget {
               ),
               IconButton(
                 onPressed: () => Navigator.of(context).pop(),
-                icon: const Icon(Icons.close, color: AppColors.textSecondary),
+                icon: Icon(Icons.close, color: AppColors.textSecondary),
               ),
             ],
           ),
@@ -132,16 +134,18 @@ class _Prompt extends StatelessWidget {
         PrimaryButton(
           label: 'Verify with Fingerprint',
           leading: const Icon(Icons.fingerprint, color: Colors.white, size: 22),
-          onPressed: () => context
-              .read<ExportBloc>()
-              .add(const ExportRequested(biometricOnly: true)),
+          onPressed: () => context.read<ExportBloc>().add(
+                const ExportRequested(method: AuthenticationMethod.biometric),
+              ),
         ),
         const SizedBox(height: 6),
         Center(
           child: TextButton(
-            onPressed: () => context
-                .read<ExportBloc>()
-                .add(const ExportRequested(biometricOnly: false)),
+            onPressed: () => context.read<ExportBloc>().add(
+                  const ExportRequested(
+                    method: AuthenticationMethod.deviceCredential,
+                  ),
+                ),
             child: Text(
               'Use device password',
               style: AppTheme.body(
@@ -168,7 +172,7 @@ class _Progress extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 28),
       child: Column(
         children: [
-          const SizedBox(
+          SizedBox(
             width: 34,
             height: 34,
             child: CircularProgressIndicator(
@@ -205,11 +209,11 @@ class _Success extends StatelessWidget {
           child: Container(
             width: 64,
             height: 64,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: AppColors.successSoft,
               shape: BoxShape.circle,
             ),
-            child: const Icon(Icons.check, color: AppColors.success, size: 34),
+            child: Icon(Icons.check, color: AppColors.success, size: 34),
           ),
         ),
         const SizedBox(height: 16),

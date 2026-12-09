@@ -50,6 +50,7 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     final bloc = context.read<FeedbackFormBloc>();
 
     return MultiBlocListener(

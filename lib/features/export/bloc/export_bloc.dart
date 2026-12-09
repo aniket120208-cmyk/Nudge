@@ -34,7 +34,7 @@ class ExportBloc extends Bloc<ExportEvent, ExportState> {
     try {
       final verified = await _biometricService.authenticate(
         reason: 'Verify your identity to export feedback',
-        biometricOnly: event.biometricOnly,
+        method: event.method,
       );
       if (!verified) {
         emit(

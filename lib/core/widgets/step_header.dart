@@ -19,6 +19,7 @@ class StepHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -83,7 +84,7 @@ class _Segment extends StatelessWidget {
             child: FractionallySizedBox(
               widthFactor: value,
               heightFactor: 1,
-              child: const ColoredBox(color: AppColors.primary),
+              child: ColoredBox(color: AppColors.primary),
             ),
           ),
         );
