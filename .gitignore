@@ -15,3 +15,4 @@ android/key.properties
 ios/Pods/
 *.jks
 EMAIL_DRAFT.md
+upload-keystore.jks
