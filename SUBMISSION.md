@@ -1,6 +1,8 @@
 # Nudge — Submission Notes
 
 **Candidate:** Aniket Tiwari  
+**Email:** aniket120208@gmail.com  
+**Repository:** https://github.com/aniket120208-cmyk/Nudge  
 **Project:** Nudge — feedback collection app  
 **Stack:** Flutter · Dart · Firebase Auth · BLoC · SQLite · get_it · MediaStore
 

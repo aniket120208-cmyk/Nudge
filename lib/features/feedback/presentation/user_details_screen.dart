@@ -155,7 +155,7 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                                 const SizedBox(height: 18),
                                 LabeledField(
                                   label: 'Contact Number',
-                                  hint: '+1 (415) 890-2314',
+                                  hint: '+91 xxxxxxxxx',
                                   icon: Icons.phone_outlined,
                                   controller: _contact,
                                   errorText: state.contactError,
