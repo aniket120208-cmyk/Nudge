@@ -47,7 +47,9 @@ class _BugDescriptionScreenState extends State<BugDescriptionScreen> {
     return StepBackScope(
       child: BlocListener<FeedbackFormBloc, FeedbackFormState>(
         listenWhen: (previous, current) =>
-            previous.step != current.step && current.step == FormStep.media,
+            previous.step != current.step &&
+            current.step == FormStep.media &&
+            previous.step.index < current.step.index,
         listener: (context, state) =>
             Navigator.of(context).pushNamed(AppRoutes.media),
         child: Scaffold(
@@ -176,6 +178,7 @@ class _DescriptionCard extends StatelessWidget {
               return TextField(
                 controller: controller,
                 onChanged: onChanged,
+                onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
                 minLines: 6,
                 maxLines: 6,
                 maxLength: kMaxDescriptionLength,

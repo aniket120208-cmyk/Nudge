@@ -51,6 +51,7 @@ class LabeledField extends StatelessWidget {
           controller: controller,
           onChanged: onChanged,
           onSubmitted: onSubmitted,
+          onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
           keyboardType: keyboardType,
           textInputAction: textInputAction,
           textCapitalization: textCapitalization,

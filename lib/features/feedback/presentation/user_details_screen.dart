@@ -57,7 +57,9 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
       listeners: [
         BlocListener<FeedbackFormBloc, FeedbackFormState>(
           listenWhen: (previous, current) =>
-              previous.step != current.step && current.step == FormStep.description,
+              previous.step != current.step &&
+              current.step == FormStep.description &&
+              previous.step.index < current.step.index,
           listener: (context, state) =>
               Navigator.of(context).pushNamed(AppRoutes.description),
         ),
