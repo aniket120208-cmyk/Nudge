@@ -9,26 +9,43 @@ class AppPageRoute<T> extends PageRouteBuilder<T> {
           transitionDuration: _pageTransitionDuration,
           reverseTransitionDuration: _pageTransitionDuration,
           transitionsBuilder: (context, animation, secondaryAnimation, child) {
-            final curved = CurvedAnimation(
+            final incoming = CurvedAnimation(
               parent: animation,
               curve: Curves.easeOutCubic,
               reverseCurve: Curves.easeInCubic,
             );
-            final outgoing = CurvedAnimation(
+            final covered = CurvedAnimation(
               parent: secondaryAnimation,
               curve: Curves.easeInOutCubic,
             );
             return FadeTransition(
-              opacity: Tween<double>(begin: 1, end: 0.6).animate(outgoing),
-              child: FadeTransition(
-                opacity: curved,
-                child: SlideTransition(
-                  position: Tween<Offset>(
-                    begin: const Offset(0.08, 0),
-                    end: Offset.zero,
-                  ).animate(curved),
-                  child: child,
-                ),
+              opacity: incoming,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  ColoredBox(
+                    color: Theme.of(context).scaffoldBackgroundColor,
+                  ),
+                  SlideTransition(
+                    position: Tween<Offset>(
+                      begin: Offset.zero,
+                      end: const Offset(-0.08, 0),
+                    ).animate(covered),
+                    child: FadeTransition(
+                      opacity: Tween<double>(
+                        begin: 1,
+                        end: 0.6,
+                      ).animate(covered),
+                      child: SlideTransition(
+                        position: Tween<Offset>(
+                          begin: const Offset(0.08, 0),
+                          end: Offset.zero,
+                        ).animate(incoming),
+                        child: child,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             );
           },

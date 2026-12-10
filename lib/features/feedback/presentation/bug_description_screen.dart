@@ -59,6 +59,7 @@ class _BugDescriptionScreenState extends State<BugDescriptionScreen> {
               child: Column(
                 children: [
                   const FadeSlideIn(
+                    replayOnReveal: true,
                     child: StepHeader(
                       step: 2,
                       total: 3,
@@ -74,6 +75,7 @@ class _BugDescriptionScreenState extends State<BugDescriptionScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           FadeSlideIn(
+                            replayOnReveal: true,
                             delay: const Duration(milliseconds: 150),
                             child: _DescriptionCard(
                               controller: _description,
@@ -83,6 +85,7 @@ class _BugDescriptionScreenState extends State<BugDescriptionScreen> {
                           ),
                           const SizedBox(height: 24),
                           FadeSlideIn(
+                            replayOnReveal: true,
                             delay: const Duration(milliseconds: 250),
                             child: Text(
                               'Category (optional)',
@@ -95,6 +98,7 @@ class _BugDescriptionScreenState extends State<BugDescriptionScreen> {
                           ),
                           const SizedBox(height: 12),
                           const FadeSlideIn(
+                            replayOnReveal: true,
                             delay: Duration(milliseconds: 320),
                             child: _CategoryChips(),
                           ),
@@ -104,6 +108,7 @@ class _BugDescriptionScreenState extends State<BugDescriptionScreen> {
                   ),
                   const SizedBox(height: 16),
                   FadeSlideIn(
+                    replayOnReveal: true,
                     delay: const Duration(milliseconds: 400),
                     child: Row(
                       children: [

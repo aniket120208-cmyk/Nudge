@@ -80,6 +80,7 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
             child: Column(
               children: [
                 FadeSlideIn(
+                  replayOnReveal: true,
                   child: StepHeader(
                     step: 1,
                     total: 3,
@@ -104,6 +105,7 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                     keyboardDismissBehavior:
                         ScrollViewKeyboardDismissBehavior.onDrag,
                     child: FadeSlideIn(
+                      replayOnReveal: true,
                       delay: const Duration(milliseconds: 150),
                       child: Container(
                         padding: const EdgeInsets.all(20),
@@ -178,6 +180,7 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                 ),
                 const SizedBox(height: 16),
                 FadeSlideIn(
+                  replayOnReveal: true,
                   delay: const Duration(milliseconds: 300),
                   child: PrimaryButton(
                     label: 'Next',

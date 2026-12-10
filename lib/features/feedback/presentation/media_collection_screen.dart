@@ -49,6 +49,7 @@ class MediaCollectionScreen extends StatelessWidget {
               child: Column(
                 children: [
                   const FadeSlideIn(
+                    replayOnReveal: true,
                     child: StepHeader(
                       step: 3,
                       total: 3,
@@ -62,11 +63,13 @@ class MediaCollectionScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           FadeSlideIn(
+                            replayOnReveal: true,
                             delay: Duration(milliseconds: 150),
                             child: _UploadCard(),
                           ),
                           SizedBox(height: 24),
                           FadeSlideIn(
+                            replayOnReveal: true,
                             delay: Duration(milliseconds: 280),
                             child: _AttachedMedia(),
                           ),
@@ -76,6 +79,7 @@ class MediaCollectionScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 16),
                   FadeSlideIn(
+                    replayOnReveal: true,
                     delay: const Duration(milliseconds: 400),
                     child: BlocBuilder<FeedbackFormBloc, FeedbackFormState>(
                       buildWhen: (previous, current) =>
